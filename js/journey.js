@@ -1,14 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
     const yearData = {
     2026: [
+        { month: "January", content: "Selected to give an oral presentation at Intelligent Systems for Molecular Biology (ISMB) 2026." },
         { month: "February", content: "Presented my analysis of oral microbial function across organisms and molecular layers at the AADOCR Iowa Section Annual Meeting." },
         { month: "March", content: "Featured in the University of Iowa’s Dare to Discover campaign in downtown Iowa City." },
+        { month: "April", content: "Awarded a travel fellowship to attend ISMB 2026 in Washington, D.C." },
         { month: "May", content: "Received the University of Iowa International Programs Campus Leadership Award for my work supporting fellow students." },
         { month: "July", content: "Presented a framework for comparing statistical methods for microbiome differential analysis at ISMB in Washington, D.C." },
+        { month: "August", content: "Received a GPPD Career Development Grant to attend the POD Network Conference." },
         { month: "September", content: "Began serving as Vice President of the Graduate Student Senate and chair of the Jakobsen Graduate Research Showcase organizing committee." },
-        { month: "October", content: "Presented my research on mobile genetic elements in the oral microbiome at ASM BIG and shared “Panic Buttons in the Mouth” at Iowa’s Three Minute Thesis competition." },
-        { month: "November", content: "Presented my study of how faculty draw on interdisciplinary experience in undergraduate teaching at the POD Network Conference. Earned CIRTL Scholar certification." },
-        { month: "December", content: "Selected to return as an AAAS Superhero, this time for the Students and Postdocs community." }
+        { month: "October", content: "Presented my oral microbiome research on mobile genetic elements at ASM BIG with support from an ASM Student Chapter travel fellowship and a GPSG travel grant. Shared “Panic Buttons in the Mouth” at Iowa’s 3MT competition." },
+        { month: "November", content: "Named a Three Minute Thesis (3MT) finalist. Earned CIRTL Scholar certification and presented my study of interdisciplinary teaching at the POD Network Conference." },
+        { month: "December", content: "Received a University of Iowa CIRTL grant for the POD Network Conference. Selected to return as an AAAS Superhero for the Students and Postdocs community." }
     ],
     2025: [
     { month: "February", content: "I Place Award for Oral presentation on “Functional Shifts of Toxin-Related Microbial Genes in Dental Caries” in the 2025 James S. and Janice I. Wefel Memorial Fund Graduate/Post-Doctoral Competition at the AADOCR Iowa Section Annual Meeting, University of IA, USA." },

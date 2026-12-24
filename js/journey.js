@@ -1,8 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
     const yearData = {
+    2026: [
+        { month: "February", content: "Presented my analysis of oral microbial function across organisms and molecular layers at the AADOCR Iowa Section Annual Meeting." },
+        { month: "March", content: "Featured in the University of Iowa’s Dare to Discover campaign in downtown Iowa City." },
+        { month: "May", content: "Received the University of Iowa International Programs Campus Leadership Award for my work supporting fellow students." },
+        { month: "July", content: "Presented a framework for comparing statistical methods for microbiome differential analysis at ISMB in Washington, D.C." },
+        { month: "September", content: "Began serving as Vice President of the Graduate Student Senate and chair of the Jakobsen Graduate Research Showcase organizing committee." },
+        { month: "October", content: "Presented my research on mobile genetic elements in the oral microbiome at ASM BIG and shared “Panic Buttons in the Mouth” at Iowa’s Three Minute Thesis competition." },
+        { month: "November", content: "Presented my study of how faculty draw on interdisciplinary experience in undergraduate teaching at the POD Network Conference. Earned CIRTL Scholar certification." },
+        { month: "December", content: "Selected to return as an AAAS Superhero, this time for the Students and Postdocs community." }
+    ],
     2025: [
     { month: "February", content: "I Place Award for Oral presentation on “Functional Shifts of Toxin-Related Microbial Genes in Dental Caries” in the 2025 James S. and Janice I. Wefel Memorial Fund Graduate/Post-Doctoral Competition at the AADOCR Iowa Section Annual Meeting, University of IA, USA." },
-    { month: "March", content: "Selected for the 2-year American Society for Microbiology - Future Leaders Mentorship Fellowship.2nd Place Award for Oral presentation on “Gene activity changes in oral bacteria during dental caries and treatment” in the Jakobsen Graduate Research Showcase 2025. Won Thursday at the Terrace grant ($1,500.00) for the ToxSAC; organized “Balance, Belong and Succeed” event in collaboration with UCS and CPGSA. Received HAWK-AI level 2 certification from the Iowa Institute of Artificial Intelligence. Completed CIRTL Associate-level certification for teaching." },
+    { month: "March", content: "Selected for the 2-year American Society for Microbiology - Future Leaders Mentorship Fellowship. 2nd Place Award for Oral presentation on “Gene activity changes in oral bacteria during dental caries and treatment” in the Jakobsen Graduate Research Showcase 2025. Won Thursday at the Terrace grant ($1,500.00) for the ToxSAC; organized “Balance, Belong and Succeed” event in collaboration with UCS and CPGSA. Received HAWK-AI level 2 certification from the Iowa Institute of Artificial Intelligence. Completed CIRTL Associate-level certification for teaching." },
     { month: "April", content: "Received $1,600.00 James S. and Janice I. Wefel Memorial Research Award for Dental Caries (July 1, 2025 – December 31, 2026). Published “Research at UIowa: A Comic Series” successfully in Synthesis: A Digital Journal for Student Science Communication." },
     { month: "May", content: "Completed “Teaching as Research” series and obtained Practitioner-level certification from CIRTL. Selected for the Graduate Teaching Fellowship 2025–2026 at the University of Iowa. Recognized for serving on the planning committee of the Jakobsen Graduate Research Showcase 2025. Successfully completed “Graduate Certificate in Biostatistics”, awarded by the College of Public Health at the University of Iowa. " },
 { month: "June", content: "Elected as Chair of Human Toxicology Student Advisory Committee (ToxSAC) and Treasurer for Connecting Science to Society. " },
@@ -100,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const timeline = document.querySelector(".journey-vertical-timeline");
     const years = document.querySelectorAll(".journey-horizontal-timeline .year");
-    let activeYear = "2025";
+    let activeYear = "2026";
 
     function renderTimeline(year) {
         const months = [

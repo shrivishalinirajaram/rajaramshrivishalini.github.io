@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { month: "January", content: "Selected to give an oral presentation at Intelligent Systems for Molecular Biology (ISMB) 2026." },
         { month: "February", content: "Presented my analysis of oral microbial function across organisms and molecular layers at the AADOCR Iowa Section Annual Meeting." },
         { month: "March", content: "Featured in the University of Iowa’s Dare to Discover campaign in downtown Iowa City." },
-        { month: "April", content: "Awarded a travel fellowship to attend ISMB 2026 in Washington, D.C." },
+        { month: "April", content: "Elected Vice President of the University of Iowa Graduate Student Senate (GSS) for the 2026–27 academic year. Awarded a travel fellowship to attend ISMB 2026 in Washington, D.C." },
         { month: "May", content: "Received the University of Iowa International Programs Campus Leadership Award for my work supporting fellow students." },
         { month: "July", content: "Presented a framework for comparing statistical methods for microbiome differential analysis at ISMB in Washington, D.C." },
         { month: "August", content: "Received a GPPD Career Development Grant to attend the POD Network Conference." },

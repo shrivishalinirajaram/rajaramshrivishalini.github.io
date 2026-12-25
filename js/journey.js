@@ -32,18 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
         { month: "April", content: "Published a stage play and co-authored a comic book in Synthesis Journal ([more](https://rajaramshrivishalini.com/science.html)). Received $2,500.00 for James.S and Janice I. Wefel Memorial Award for dental caries (July 1, 2024 - December 31, 2025)." },
         { month: "May", content: "Served on the planning committee for the [International Student Graduation Celebration](https://multicultural.uiowa.edu/international-graduation) Spring 2024." },
         { month: "July", content: "Elected as the Vice President for Human Toxicology Student Advisory Committee (ToxSAC) and Treasurer for Connecting Science to Society (CSTS) student organizations." },
-        { month: "September", content: "Passed my comprehensive exam approved by 5 doctoral committee members and became a PhD Candidate."},
-        { month: "October", content: "Poster Presentation on “Comprehensive evaluation of differential abundance methods for multi-omics oral microbiome data” at American Society of Microbiology - Conference on Rapid Applied Microbial Next-Generation Sequencing and Bioinformatic Pipelines (ASM NGS). Presented on “Investigating the Changes of Toxin-Related Gene Expression in the Oral Metatranscriptome of Dental Caries” in Central States – Midwest Regional Chapters of Society of Toxicology, 2024 Annual Meeting, AI tools in toxicology, Iowa City, IA, USA." },
-        { month: "December", content: "Received [HAWK-AI level 1 certification](https://iiai.uiowa.edu/hawkai-level-1-enrollment) from the Iowa Institute of Artificial Intelligence." }
-    ],
-
-    2024: [
-        { month: "January", content: "Raised $2,932.00 Chapter development grant for the student organization - Connecting science to society from National Science Policy Network for developing Research at UIowa - A comic series." },
-        { month: "February", content: "I Place Award for Oral presentation with a monetary prize of $500 on “Multi-omics comparison of Oral Mycobiome” in the 2024 Graduate/Post-Doctoral Competition at the AADOCR Iowa Section Annual Meeting, University of Iowa, IA, USA." },
-        { month: "March", content: "Received 2 grants for travel - Graduate and Professional Student Government Travel Grant - $400.00; Graduate Student Senate - Presentation and Travel Funds - $626.25. Presented “Multi-omics comparison of bacteria, fungi, and viruses in oral microbiome” in 2024 IADR/AADOCR/CADR General Session and Exhibition, New Orleans, LA, USA." },
-        { month: "April", content: "Published a stage play and co-authored a comic book in Synthesis Journal ([more](https://rajaramshrivishalini.com/science.html)). Received $2,500.00 for James.S and Janice I. Wefel Memorial Award for dental caries (July 1, 2024 - December 31, 2025)." },
-        { month: "May", content: "Served on the planning committee for the [International Student Graduation Celebration](https://multicultural.uiowa.edu/international-graduation) Spring 2024." },
-        { month: "July", content: "Elected as the Vice President for Human Toxicology Student Advisory Committee (ToxSAC) and Treasurer for Connecting Science to Society (CSTS) student organizations." },
         { month: "September", content: "Passed my comprehensive exam approved by 5 doctoral committee members and became a PhD Candidate." },
         { month: "October", content: "Poster Presentation on “Comprehensive evaluation of differential abundance methods for multi-omics oral microbiome data” at American Society of Microbiology - Conference on Rapid Applied Microbial Next-Generation Sequencing and Bioinformatic Pipelines (ASM NGS). Presented on “Investigating the Changes of Toxin-Related Gene Expression in the Oral Metatranscriptome of Dental Caries” in Central States – Midwest Regional Chapters of Society of Toxicology, 2024 Annual Meeting, AI tools in toxicology, Iowa City, IA, USA." },
         { month: "December", content: "Received [HAWK-AI level 1 certification](https://iiai.uiowa.edu/hawkai-level-1-enrollment) from the Iowa Institute of Artificial Intelligence." }
@@ -131,47 +119,42 @@ document.addEventListener("DOMContentLoaded", () => {
             "January"
         ];
 
-        // Render the timeline structure
-        timeline.innerHTML = `
-            <div class="terminal-marker top"></div>
-            <div class="line"></div>
-            ${months
-                .map(
-                    (month) => `
-                    <div class="month">
-                        <span>${month}</span>
-                    </div>`
-                )
-                .join("")}
-            <div class="terminal-marker bottom"></div>
-            <div class="content"></div>
-        `;
-
-        // Add events dynamically
-        const contentContainer = timeline.querySelector(".content");
         const events = yearData[year] || [];
-        events.forEach((event) => {
-            const monthEl = [...timeline.querySelectorAll(".month span")].find(
-                (el) => el.textContent === event.month
-            );
+        timeline.replaceChildren();
+        const line = document.createElement('div');
+        line.className = 'line';
+        timeline.append(line);
 
-            if (monthEl) {
-                monthEl.parentElement.classList.add("active");
-                const eventEl = document.createElement("div");
-                eventEl.className = "event";
-                eventEl.innerHTML = `
-                    <span class="text">${event.content}</span>
-                `;
-                const monthPosition =
-                    monthEl.getBoundingClientRect().top - timeline.getBoundingClientRect().top;
-                eventEl.style.top = `${monthPosition}px`;
-                contentContainer.appendChild(eventEl);
+        for (const month of months) {
+            const entries = events.filter(event => event.month === month);
+            const label = document.createElement('div');
+            label.className = entries.length ? 'month active' : 'month';
+            label.textContent = month;
+            const details = document.createElement('div');
+            details.className = 'event';
+            for (const entry of entries) {
+                const paragraph = document.createElement('p');
+                const links = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+                let cursor = 0;
+                for (const match of entry.content.matchAll(links)) {
+                    const link = document.createElement('a');
+                    link.href = match[2];
+                    link.textContent = match[1];
+                    paragraph.append(entry.content.slice(cursor, match.index), link);
+                    cursor = match.index + match[0].length;
+                }
+                paragraph.append(entry.content.slice(cursor));
+                details.append(paragraph);
             }
-        });
+            timeline.append(label, details);
+        }
     }
 
     function updateYearHighlight(selectedYear) {
-        years.forEach((year) => year.classList.remove("active"));
+        years.forEach((year) => {
+            year.classList.remove("active");
+            year.setAttribute("aria-pressed", String(year.dataset.year === selectedYear));
+        });
         const activeYearEl = [...years].find((el) => el.dataset.year === selectedYear);
         if (activeYearEl) activeYearEl.classList.add("active");
     }

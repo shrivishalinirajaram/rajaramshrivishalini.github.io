@@ -1,0 +1,78 @@
+/* Keep the existing page backgrounds full width and align the text inside them. */
+:root { --column: 54rem; --gutter: clamp(1.15rem, 5vw, 3rem); }
+.header ul { flex-wrap: wrap; }
+.page-research .research-section, .page-teaching .intro-full,
+.page-teaching .education-section, .page-teaching .blocks, .page-research .blocks {
+    width: 100%;
+    margin: 0;
+    padding: clamp(2rem, 5vw, 3.5rem) max(var(--gutter), (100% - var(--column)) / 2);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.page-teaching .education-section { text-align: center; }
+.page-teaching .education-timeline { gap: 1rem; justify-content: center; }
+.page-teaching .edu-item { flex: 1 1 15rem; max-width: 17rem; }
+.page-teaching .edu-item h3 { margin-top: 0; }
+.page-teaching .edu-item p { margin-bottom: 0; }
+.page-teaching .blocks, .page-research .blocks { justify-content: center; padding-block: 2rem; }
+.page-teaching .intro-full + .blocks { padding-top: 0; }
+.research-block { margin: 0; }
+.research-block h3 { font-size: 1.25rem; margin: 1.8rem 0 .5rem; line-height: 1.4; }
+.research-block p, .page-teaching .intro-full p { line-height: 1.7; font-size: 1.08rem; margin: 0 0 1rem; }
+.research-block p:last-child, .page-teaching .intro-full p:last-child { margin-bottom: 0; }
+.research-block ul { padding-inline-start: 1.25rem; }
+.research-block ul li { margin-bottom: 1rem; }
+.research-block .header-box:not(:first-child) { margin-top: 2.5rem; }
+.page-research .research-block a, .page-journey .event a { color: #E4C59E; text-underline-offset: .2em; }
+.page-index .intro-full p a { color: #624119; text-underline-offset: .2em; }
+.page-index .intro-highlight { min-width: 0; }
+.page-teaching .concepts-hero p, .page-research .research-hero .tagline {
+    font-size: 1.25rem; line-height: 1.45; max-width: 42rem; margin: 0 auto;
+}
+.page-teaching .concepts-hero, .page-research .research-hero { min-height: 19rem; }
+.page-journey .journey-horizontal-timeline { flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.page-journey .year { font-family: inherit; }
+.page-journey .year.active:hover { color: #1c1c1c; }
+.page-journey .journey-vertical-timeline {
+    display: grid; grid-template-columns: 5.25rem minmax(0,1fr);
+    width: auto; max-width: 62rem; margin: 2rem auto;
+    padding: 0 1.25rem; position: relative; gap: 1rem 2rem;
+}
+.page-journey .journey-vertical-timeline .line {
+    display: block; position: absolute; left: calc(1.25rem + 2.625rem);
+    top: 2.6rem; bottom: 2.6rem; height: auto;
+}
+.page-journey .journey-vertical-timeline .month {
+    position: relative; margin: 1rem 0; width: 5rem; height: 5rem;
+    display: grid; place-items: center; line-height: 1.2; font-size: .88rem;
+}
+.page-journey .event { color: #FFF5E0; line-height: 1.6; overflow-wrap: anywhere; }
+.page-journey .event p { margin: .6rem 0; }
+.page-concepts .book { box-sizing: border-box; }
+@media (max-width: 960px) {
+    .header { position: sticky; top: 0; }
+    .header ul { display: flex; flex-wrap: wrap; gap: .6rem 1rem; padding: .75rem; }
+    .header ul li a { font-size: 1rem; }
+    .page-teaching .concepts-hero, .page-research .research-hero,
+    .page-journey .journey-hero, .page-concepts .concepts-hero, .page-science .science-hero {
+        height: auto; min-height: 0; padding: 2.5rem 1rem;
+    }
+    .concepts-hero h1, .journey-hero h1, .research-hero h1, .science-hero h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem); margin-top: 0; overflow-wrap: anywhere;
+    }
+    .journey-hero .tagline, .concepts-hero p { font-size: 1.15rem; }
+    .page-teaching .edu-item { flex: none; width: 100%; }
+    .page-journey .journey-vertical-timeline { gap: .75rem; padding: 0 .8rem; grid-template-columns: 4.5rem minmax(0,1fr); }
+    .page-journey .journey-vertical-timeline .line { left: 3.05rem; }
+    .page-journey .journey-vertical-timeline .month { width: 4.25rem; height: 4.25rem; font-size: .73rem; }
+    .intro-highlight, .intro-full, .science-hero p { text-align: left; }
+    .page-index .hero-content .hero-name { font-size: clamp(2rem, 8vw, 3rem); }
+}
+.page-concepts .book summary { color: #1c1c1c; font-size: 1.5rem; font-weight: bold; margin: .83em 0; cursor: pointer; }
+.page-concepts .book dl { color: #333; text-align: left; line-height: 1.5; }
+.page-concepts .book dt { font-weight: bold; margin-top: 1rem; }
+.page-concepts .book dd { margin: 0; }
+.page-concepts .bookshelf:has(details[open]) { align-items: flex-start; }
+.page-teaching main { background: #f5f5f5; }
+.page-index .hero { min-height: fit-content; }
+.page-index .hero-content { max-width: 100%; }
